@@ -1,0 +1,2 @@
+c7bde58d6e4e496073e440c06fbcc0e9aee70408eb48d5930ff90815127fc6b2  PES-Redeem-Code-v1.0.0-win64.exe
+0b7df5158db652ddf731296785add013f866957f5269fad21bd1e20c30ea7dfc  PES-Redeem-Code-v1.0.0-win64.zip
