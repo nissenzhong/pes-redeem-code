@@ -1,0 +1,13 @@
+# Python / build outputs (never commit user progress, logs or the virtualenv)
+.venv/
+__pycache__/
+*.py[cod]
+build/
+dist/
+*.spec
+logs/
+last-input.txt
+last-account.txt
+_selftest-result.json
+@AutomationLog.txt
+*.log

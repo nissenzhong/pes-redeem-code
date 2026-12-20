@@ -1,0 +1,14 @@
+# Runtime (also in requirements.txt)
+uiautomation==2.0.29
+pywin32==311
+comtypes==1.5.0
+
+# Icon generation and one-file build
+pillow==13.0.0
+pyinstaller==6.22.3
+pyinstaller-hooks-contrib==2026.11
+altgraph==0.17.5
+pefile==2024.8.26
+pywin32-ctypes==0.2.3
+packaging==26.4
+setuptools==84.2.1
