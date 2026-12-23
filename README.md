@@ -8,10 +8,10 @@
 
 ## 下载（Windows 10 / 11，64 位）
 
-- **推荐：**[下载压缩包（约 24.3 MB）](https://github.com/nissenzhong/pes-redeem-code/releases/latest/download/PES-Redeem-Code-v1.0.0-win64.zip)，内含 exe + 中文使用说明。
-- 或者：[直接下载单文件 exe（约 24.6 MB）](https://github.com/nissenzhong/pes-redeem-code/releases/latest/download/PES-Redeem-Code-v1.0.0-win64.exe)。不用装 Python。
-- [SHA256SUMS.txt](https://github.com/nissenzhong/pes-redeem-code/releases/latest/download/SHA256SUMS.txt) 校验下载是否完整。
-- 发布页：<https://github.com/nissenzhong/pes-redeem-code/releases/latest>
+- **推荐：**[下载压缩包（约 24.3 MB）](https://github.com/xg-nissen/pes-redeem-code/releases/latest/download/PES-Redeem-Code-v1.0.0-win64.zip)，内含 exe + 中文使用说明。
+- 或者：[直接下载单文件 exe（约 24.6 MB）](https://github.com/xg-nissen/pes-redeem-code/releases/latest/download/PES-Redeem-Code-v1.0.0-win64.exe)。不用装 Python。
+- [SHA256SUMS.txt](https://github.com/xg-nissen/pes-redeem-code/releases/latest/download/SHA256SUMS.txt) 校验下载是否完整。
+- 发布页：<https://github.com/xg-nissen/pes-redeem-code/releases/latest>
 
 > 版本：v1.0.0，2026-12-20。文件名及校验值见下文。
 
