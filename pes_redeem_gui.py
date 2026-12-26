@@ -352,7 +352,7 @@ class App:
             return
         codes, invalid = core.parse_codes([text])
         if not codes:
-            messagebox.showwarning("没识别到兑换码", "剪贴板里没有识别出 8–20 位、同时含大写字母和数字的兑换码。")
+            messagebox.showwarning("没识别到兑换码", "剪贴板里没有识别出 8–20 位的大写兑换码（纯大写字母或含数字都可以）。")
             return
         # A copied post is a complete new batch: replace the old text rather than
         # merging yesterday's codes into today's post.
@@ -381,7 +381,7 @@ class App:
             text = core.read_text_file_any(Path(name))
             codes, invalid = core.parse_codes([text])
             if not codes:
-                messagebox.showwarning("没读到兑换码", "这个文件里没有识别出 8–20 位、同时含大写字母和数字的兑换码。")
+                messagebox.showwarning("没读到兑换码", "这个文件里没有识别出 8–20 位的大写兑换码（纯大写字母或含数字都可以）。")
                 return
             merged = list(dict.fromkeys(codes))
             self.code_text.delete("1.0", "end")

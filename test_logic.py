@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """离线逻辑测试：不连接、不操作微信。运行：.venv\\Scripts\\python.exe test_logic.py"""
+import os
 from pathlib import Path
 import sys
 import tempfile
@@ -26,20 +27,47 @@ class LogicTests(unittest.TestCase):
         valid, _ = p.parse_codes(["skzqlbm"])
         self.assertEqual(valid, [])
 
+    def test_letters_only_uppercase_code_is_recognized(self):
+        # Real codes are not always alphanumeric: an 11-letter ALL-CAPS code
+        # without any digit is still a gift code and must not be dropped.
+        valid, invalid = p.parse_codes(["LETTERSCODE"])
+        self.assertEqual(valid, ["LETTERSCODE"])
+        self.assertEqual(invalid, [])
+
+    def test_copied_post_mixing_digit_and_letters_only_codes(self):
+        raw = ("今天两个兑换码\n"
+               "MIXED4CODE7X\n"
+               "ALPHAONLYCPX\n"
+               "该内容作者为大众评球用户：c罗本罗\n")
+        codes, invalid = p.parse_codes([raw])
+        self.assertEqual(codes, ["MIXED4CODE7X", "ALPHAONLYCPX"])
+        self.assertNotIn("今天两个兑换码", codes)
+        self.assertNotIn("该内容作者为大众评球用户", codes)
+
+    def test_uppercase_english_prose_is_not_a_code(self):
+        for word in ("OFFICIAL", "DOWNLOAD", "FOLLOW", "WECHAT"):
+            valid, _ = p.parse_codes([word])
+            self.assertEqual(valid, [], word)
+
+    def test_inline_letters_only_code_next_to_chinese(self):
+        codes, _ = p.parse_codes(["最新兑换码：ALPHAONLYCPX，速领"])
+        self.assertEqual(codes, ["ALPHAONLYCPX"])
+
     def test_forwarded_post_with_title_author_and_latest_marker(self):
-        # Synthetic codes in the same shapes as a typical shared post (NOT real codes).
         raw = (
-            "周赛礼包 目前三个\n"
-            "ABCD1234EFGH\n"
-            "WXYZ5678IJKL 最新\n"
-            "MNOP9012QRST\n"
-            "该内容作者为示例用户：某球迷\n\n"
-            "这是一段常见的转发说明文字，应该自动忽略。"
+            "大师杯 目前五个\n"
+            "F6Q1XS5H9YD\n"
+            "R3T8YV1NC6D\n"
+            "W5H0ZJ2F7SA\n"
+            "B9P4LM6XQ1E\n"
+            "N2C7VK8T3UR 最新\n"
+            "该内容作者为大众评球用户：c罗本罗\n\n"
+            "我一般情况下只会发这个东西。你自己去做优化。"
         )
         codes, ignored = p.parse_codes([raw])
-        self.assertEqual(codes, ["ABCD1234EFGH", "WXYZ5678IJKL", "MNOP9012QRST"])
+        self.assertEqual(codes, ["F6Q1XS5H9YD", "R3T8YV1NC6D", "W5H0ZJ2F7SA", "B9P4LM6XQ1E", "N2C7VK8T3UR"])
         self.assertNotIn("最新", codes)
-        self.assertNotIn("某球迷", codes)
+        self.assertNotIn("c罗本罗", codes)
         self.assertIn("最新", ignored)
 
     def test_copied_post_duplicate_and_inline_label(self):

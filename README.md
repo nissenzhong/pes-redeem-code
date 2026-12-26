@@ -8,18 +8,18 @@
 
 ## 下载（Windows 10 / 11，64 位）
 
-- **推荐：**[下载压缩包（约 24.3 MB）](https://github.com/xg-nissen/pes-redeem-code/releases/latest/download/PES-Redeem-Code-v1.0.0-win64.zip)，内含 exe + 中文使用说明。
-- 或者：[直接下载单文件 exe（约 24.6 MB）](https://github.com/xg-nissen/pes-redeem-code/releases/latest/download/PES-Redeem-Code-v1.0.0-win64.exe)。不用装 Python。
+- **推荐：**[下载压缩包（约 24.3 MB）](https://github.com/xg-nissen/pes-redeem-code/releases/latest/download/PES-Redeem-Code-v1.0.1-win64.zip)，内含 exe + 中文使用说明。
+- 或者：[直接下载单文件 exe（约 24.6 MB）](https://github.com/xg-nissen/pes-redeem-code/releases/latest/download/PES-Redeem-Code-v1.0.1-win64.exe)。不用装 Python。
 - [SHA256SUMS.txt](https://github.com/xg-nissen/pes-redeem-code/releases/latest/download/SHA256SUMS.txt) 校验下载是否完整。
 - 发布页：<https://github.com/xg-nissen/pes-redeem-code/releases/latest>
 
-> 版本：v1.0.0，2026-12-20。文件名及校验值见下文。
+> 版本：v1.0.1，2026-12-26。文件名及校验值见下文。
 
 ## 怎么用
 
 1. 打开并登录电脑版微信，让它停在**主界面**（不要最小化，不要只放系统托盘，也别被其它窗口挡住）。这个微信号需要已关注《实况足球》公众号；不用你事先找到它。
 2. 双击 `实况足球兑换码.exe`。单文件，不用装 Python，不用任何安装脚本。
-3. 把整段分享内容粘进输入框（标题、说明、作者署名都不用删），或复制后点「读取剪贴板原文」。只识别 8–20 位、同时含大写字母和数字的大写兑换码，中文说明自动忽略，重复码自动去重。
+3. 把整段分享内容粘进输入框（标题、说明、作者署名都不用删），或复制后点「读取剪贴板原文」。只识别 8–20 位的大写兑换码（纯大写字母或含数字都可以，像 BDGSFDMBHWB 这种纯字母码也能识别），中文说明自动忽略，重复码自动去重。
 4. 点「开始批量兑换」，然后松手别动鼠标键盘。程序自动：
 
    `微信左侧「通讯录」→ 顶部搜索「实况足球」→ 点名称完全一致的《实况足球》公众号 → 点「私信」→ 发送「兑换码」→ 等「请输入兑换码:」→ 发一条兑换码 → 读回复`
@@ -28,6 +28,11 @@
 5. 结果看列表与「历史记录」。奖励请自行到游戏内【礼物盒／邮件】领取，程序不读取游戏、不确认到账。
 
 更多细节见 [USAGE-zh-CN.txt](USAGE-zh-CN.txt)。
+
+## 更新记录
+
+- **v1.0.1（2026-12-26）**：修复解析规则过窄的问题。之前要求码里必须同时有数字，导致纯大写字母的 11 位兑换码（如 `BDGSFDMBHWB`）被当成说明文字漏掉；现在纯大写字母码和含数字码都能识别。常见英文全大写说明词仍会忽略。新增 4 项解析回归测试（共 29 项）。
+- **v1.0.0（2026-12-20）**：首个公开版本，通讯录→搜索《实况足球》→私信→发『兑换码』触发→逐条发码→识别回复。
 
 ## 已实测范围与边界
 
@@ -78,16 +83,16 @@ python -m venv .venv
 - **不包含任何用户数据**：仓库和 Release 中没有真实用户的兑换码、账号进度、历史日志、账号或 Cookie；测试与打包只用了明显无效的合成码。日志、进度文件夹已列在 `.gitignore`。
 - 一个本机 UI 自动化工具无法证明“绝对安全”；有疑问请先读源码、自行运行测试或自行构建，或不用它。
 
-## 校验与版本（v1.0.0）
+## 校验与版本（v1.0.1）
 
 Release 资产：
 
 | 文件 | 大小 | SHA-256 |
 |---|---|---|
-| `PES-Redeem-Code-v1.0.0-win64.exe` | 25,837,220 字节 | `eac8391e9241cc682453c3ec5aa033db704d5de014c67678ef7fdf0b6173aafb` |
-| `PES-Redeem-Code-v1.0.0-win64.zip` | 25,508,395 字节 | `f5b04dda8a580ba16dd753544c9157d73e6a57809ee5632121f30c531bf54ab7` |
+| `PES-Redeem-Code-v1.0.1-win64.exe` | 25,838,084 字节 | `a0fbb011d746b8f558cf523dca16693ab8ed6e0043f05702dcbbf229df947644` |
+| `PES-Redeem-Code-v1.0.1-win64.zip` | 25,508,659 字节 | `e3d117d9c79e4dd52ce8000c6ad4bde3908d728a07eb15341aaeb91afbb71069` |
 
-在 Windows PowerShell 中可运行 `Get-FileHash .\PES-Redeem-Code-v1.0.0-win64.exe -Algorithm SHA256` 对照。
+在 Windows PowerShell 中可运行 `Get-FileHash .\PES-Redeem-Code-v1.0.1-win64.exe -Algorithm SHA256` 对照。
 
 ## 许可证
 

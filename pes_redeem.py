@@ -886,13 +886,31 @@ def parse_codes(items: list[str]) -> tuple[list[str], list[str]]:
     valid, invalid = [], []
     seen = set()
 
+    # Ordinary ALL-CAPS English words that can appear in copied descriptions.
+    # They are prose, not gift codes; random letters-only codes are still accepted.
+    uppercase_prose = {
+        "OFFICIAL", "DOWNLOAD", "WECHAT", "ANDROID", "WINDOWS", "GAMEPLAY",
+        "FOOTBALL", "SOCCER", "MOBILE", "UPDATE", "WELCOME", "AVAILABLE",
+        "WARRANTY", "LICENSE", "INSTALL", "MESSAGE", "FRIEND", "FORWARD",
+        "COPYRIGHT", "RESERVED", "RIGHTS", "NOTICE", "WARNING", "SUCCESS",
+        "PENDING", "CONFIRMED", "REWARD", "PROMOTION", "LIMITED", "EDITION",
+        "PREMIUM", "PLAYERS", "MATCHDAY", "CHAMPIONS", "TOURNAMENT",
+        "COMMUNITY", "SUBSCRIBE", "WEBSITE", "IPHONE", "EMULATOR",
+        "REDEEM", "PASSWORD", "ACCOUNT", "SUPPORT", "CONTACT", "SEASON",
+        "SPECIAL", "BONUS", "FOLLOW", "SHARE", "CLICK", "EVENT",
+    }
+
     def looks_like_code(value: str) -> bool:
-        # PES gift codes in forwarded posts are short uppercase alphanumeric tokens
-        # (the observed codes are 11 characters long). Plain words, dates, numbers
-        # and mixed-case prose are not sent.
-        return bool(CODE_RE.fullmatch(value) and len(value) >= 8 and len(value) <= 20
-                    and re.search(r"[A-Z]", value) and re.search(r"\d", value)
-                    and value.upper() == value)
+        # PES gift codes are short uppercase alphanumeric tokens. Most contain
+        # digits, but some are letters-only (e.g. 11 uppercase letters with no
+        # digits at all). Accept both shapes; reject lowercase prose, plain
+        # Chinese, short acronyms and common ALL-CAPS English prose.
+        if not (CODE_RE.fullmatch(value) and 8 <= len(value) <= 20
+                and re.search(r"[A-Z]", value) and value.upper() == value):
+            return False
+        if re.search(r"\d", value):
+            return True
+        return value not in uppercase_prose
 
     for raw in items:
         # # starts a human note. Strip it both for file lines and CLI input.
@@ -1081,7 +1099,7 @@ def run(args) -> int:
     for bad in invalid[:10]:
         say("[忽略] 不是合法兑换码格式：%r" % bad[:80])
     if invalid:
-        say("  只提取 8–20 位、同时含大写字母和数字的大写兑换码；标题、说明、署名会当作普通文字忽略。")
+        say("  只提取 8–20 位的大写兑换码（纯大写字母或含数字都识别）；标题、说明、署名会当作普通文字忽略。")
     if not codes:
         say("没有可执行的兑换码。请在兑换界面粘贴兑换码，或导入保存兑换码的 TXT 文件。")
         pause_if_configured(args)
